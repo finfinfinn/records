@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- animated background layer (changes per artist) -->
@@ -37,8 +37,9 @@
     <span class="footer-note">Hover an album to see the vinyl color · Click an artist for their era</span>
   </footer>
 
-  <script src="data.js"></script>
-  <script src="covers.js"></script>
-  <script src="app.js"></script>
+  <!-- the ?v= query busts browser cache whenever these files change -->
+  <script src="data.js?v=3"></script>
+  <script src="covers.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
