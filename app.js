@@ -67,14 +67,17 @@ function albumCard(al, artist, opts = {}) {
   const swatch = vc.colors[0];
   const coverBg = `linear-gradient(135deg, ${theme.glow || g.accent || "#555"}, #10101a 80%)`;
   const tags = (al.tags || []).map((t) => `<span class="album-tag">${esc(t)}</span>`).join("");
-  const sleeveInner = al.photo
-    ? `<img src="${esc(al.photo)}" alt="${esc(al.title)} cover" loading="lazy" />`
+  // Cover priority: your own photo > a pinned (verified) cover URL >
+  // live auto-fetch > styled title card.
+  const pinned = al.photo || al.cover || "";
+  const sleeveInner = pinned
+    ? `<img src="${esc(pinned)}" alt="${esc(al.title)} cover" loading="lazy" />`
     : `<div class="sleeve-title">${esc(al.title)}</div>`;
   const artistLine = opts.showArtist
     ? `<a class="album-artist" href="#/artist/${artist.id}">${esc(artist.name)}</a>`
     : "";
-  // if there's no user photo, mark the sleeve for an auto cover-art fetch
-  const fetchAttr = al.photo
+  // only auto-fetch when nothing is pinned
+  const fetchAttr = pinned
     ? ""
     : ` data-fetch-cover="1" data-artist="${esc(artist.name)}" data-title="${esc(al.title)}"`;
   return `
