@@ -71,11 +71,15 @@ function albumCard(al, artist, opts = {}) {
   const artistLine = opts.showArtist
     ? `<a class="album-artist" href="#/artist/${artist.id}">${esc(artist.name)}</a>`
     : "";
+  // if there's no user photo, mark the sleeve for an auto cover-art fetch
+  const fetchAttr = al.photo
+    ? ""
+    : ` data-fetch-cover="1" data-artist="${esc(artist.name)}" data-title="${esc(al.title)}"`;
   return `
     <div class="album" tabindex="0">
       <div class="album-cover" style="--cover-bg:${coverBg}; --vinyl-grad:${grad}">
         <div class="vinyl"></div>
-        <div class="sleeve" style="--cover-bg:${coverBg}">${sleeveInner}</div>
+        <div class="sleeve" style="--cover-bg:${coverBg}"${fetchAttr}>${sleeveInner}</div>
         <div class="vinyl-tip">
           <span class="vinyl-swatch" style="background:${swatch}"></span>
           ${esc(vc.label)}
@@ -273,6 +277,17 @@ function viewSearch(q) {
   `;
 }
 
+// After a view renders, fetch cover art for any sleeve that wants one.
+function loadCovers() {
+  if (!window.COVERS) return; // covers.js optional
+  app.querySelectorAll('.sleeve[data-fetch-cover="1"]').forEach((sleeve) => {
+    const artist = sleeve.getAttribute("data-artist");
+    const title = sleeve.getAttribute("data-title");
+    sleeve.removeAttribute("data-fetch-cover"); // don't fetch twice
+    window.COVERS.applyCover(sleeve, artist, title);
+  });
+}
+
 // ---------- router ----------
 function render() {
   try {
@@ -286,6 +301,7 @@ function render() {
 
     statsEl.textContent = `${ARTISTS.length} artists · ${totalAlbums} records`;
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    loadCovers();
   } catch (err) {
     // never leave the user with a blank page — show the error
     app.innerHTML =

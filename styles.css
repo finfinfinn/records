@@ -376,6 +376,17 @@ main {
   transition: transform 0.4s cubic-bezier(.2,.8,.2,1);
 }
 .sleeve img { width: 100%; height: 100%; object-fit: cover; }
+/* auto-fetched cover art: sits on top of the title card, fades in */
+.sleeve .fetched-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.sleeve .fetched-cover.loaded { opacity: 1; }
+/* once a real cover is shown, hide the fallback title text */
+.sleeve.has-cover .sleeve-title { opacity: 0; }
 .sleeve .sleeve-title {
   font-family: "Bebas Neue", sans-serif;
   font-size: 22px;
