@@ -314,7 +314,6 @@ function render() {
 }
 
 window.addEventListener("hashchange", render);
-window.addEventListener("DOMContentLoaded", render);
 
 // live search (independent of the hash so it overlays current view)
 let searchTimer;
@@ -330,5 +329,10 @@ searchEl.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { searchEl.value = ""; render(); searchEl.blur(); }
 });
 
-// in case the script loads after DOMContentLoaded already fired
-if (document.readyState !== "loading") render();
+// Boot. These scripts sit at the end of <body>, so #app already exists.
+// Render immediately; also re-render on DOMContentLoaded as a safety net
+// for the rare case the parser hasn't finished when this runs.
+render();
+if (document.readyState === "loading") {
+  window.addEventListener("DOMContentLoaded", render);
+}
