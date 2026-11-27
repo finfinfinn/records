@@ -14,6 +14,8 @@ if (!window.COLLECTION) {
   throw new Error("window.COLLECTION missing — data.js failed to load");
 }
 
+// data.js exposes everything via window.COLLECTION (its internal consts are
+// kept private inside an IIFE, so these names are free to use here).
 const { GENRES, ERA_THEMES, ARTISTS, vinylColorFor } = window.COLLECTION;
 const bgLayer = document.getElementById("bg-layer");
 const crumbs = document.getElementById("breadcrumbs");

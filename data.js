@@ -13,6 +13,7 @@
 //              photo: optional path to your own photo of the sleeve
 //                     e.g. "images/thriller.jpg" (drop files in /images)
 // ============================================================
+(function () {
 
 const GENRES = {
   pop:      { label: "Pop",          emoji: "🌟", accent: "#ff5db1" },
@@ -296,5 +297,7 @@ function vinylColorFor(album) {
   return { colors: ["#1a1a1a", "#333"], label: "Classic black vinyl" };
 }
 
-// expose globally for the plain-JS pages
+// expose globally for the plain-JS pages (the only thing this file leaks)
 window.COLLECTION = { GENRES, ERA_THEMES, ARTISTS, vinylColorFor };
+
+})();
